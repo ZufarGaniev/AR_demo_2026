@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ООО "Обувь" - Авторизация</title>
+  <link rel="icon" type="image/x-icon" href="/static/images/Icon.ico">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Шапка приложения (видна после входа) -->
+  <header id="app-header" class="app-header hidden">
+    <div class="header-left">
+      <img src="/static/images/Icon.JPG" alt="Логотип ООО Обувь" class="header-logo">
+      <div class="header-title-block">
+        <h1 id="page-heading">Каталог товаров - ООО "Обувь"</h1>
+        <span id="role-subtitle" class="role-subtitle"></span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="user-info">
+        <span id="user-fullname" class="user-fullname"></span>
+      </div>
+      <button id="btn-logout" class="btn btn-secondary" type="button">Выход</button>
+    </div>
+  </header>
+
+  <!-- Экран 1: Окно входа (Авторизация) -->
+  <main id="screen-login" class="login-wrapper">
+    <section class="login-card">
+      <div class="login-logo-box">
+        <img src="/static/images/Icon.JPG" alt="Логотип ООО Обувь" class="login-logo">
+      </div>
+      <h1 class="login-title">ООО "Обувь" - Вход в систему</h1>
+      <p class="login-hint">Введите логин и пароль учетной записи или перейдите к просмотру каталога как гость.</p>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="input-login">Логин (email)</label>
+          <input id="input-login" type="text" placeholder="Например: 94d5ous@gmail.com" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="input-password">Пароль</label>
+          <input id="input-password" type="password" placeholder="Введите пароль" autocomplete="current-password" required>
+        </div>
+        <div class="login-actions">
+          <button id="btn-login" type="submit" class="btn btn-accent">Войти</button>
+          <button id="btn-guest" type="button" class="btn btn-secondary">Войти как гость</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Экран 2: Каталог товаров -->
+  <main id="screen-catalog" class="main-container hidden">
+    <!-- Панель поиска, фильтрации и сортировки (скрыта для гостя) -->
+    <section id="controls-bar" class="controls-bar hidden">
+      <div class="control-item search-box">
+        <label for="input-search">Поиск по всем текстовым полям</label>
+        <input id="input-search" type="search" placeholder="Наименование, артикул, категория, производитель, описание...">
+      </div>
+      <div class="control-item">
+        <label for="select-supplier">Поставщик</label>
+        <select id="select-supplier">
+          <option value="all">Все поставщики</option>
+        </select>
+      </div>
+      <div class="control-item">
+        <label for="select-sort">Сортировка по количеству на складе</label>
+        <select id="select-sort">
+          <option value="">По умолчанию</option>
+          <option value="asc">По возрастанию</option>
+          <option value="desc">По убыванию</option>
+        </select>
+      </div>
+      <div id="admin-toolbar" class="control-item admin-toolbar hidden">
+        <button id="btn-add-product" type="button" class="btn btn-accent">Добавить товар</button>
+      </div>
+    </section>
+
+    <div class="catalog-meta">
+      <span id="products-counter">Найдено товаров: 0</span>
+      <span id="admin-edit-hint" class="admin-hint hidden">Нажмите на карточку товара для редактирования</span>
+    </div>
+
+    <section id="products-list" class="products-list"></section>
+  </main>
+
+  <!-- Экран 3: Форма добавления / редактирования товара (только Администратор) -->
+  <main id="screen-product-form" class="main-container hidden">
+    <div class="subpage-nav">
+      <button id="btn-back" type="button" class="btn btn-secondary"><- Назад к списку товаров</button>
+      <h2 id="form-title">Добавление товара</h2>
+    </div>
+
+    <form id="product-form" class="product-form" novalidate>
+      <div class="form-layout">
+        <!-- Левая колонка: фото -->
+        <div class="form-photo-column">
+          <div class="photo-preview-box">
+            <img id="form-photo-preview" src="/static/images/picture.png" alt="Фото товара">
+          </div>
+          <label class="btn btn-secondary file-label" for="input-photo">
+            Выбрать / заменить фото
+          </label>
+          <input id="input-photo" type="file" accept="image/*" class="hidden">
+          <p class="field-hint">Ограничение размера: до 300x200 пикселей (автоматическое масштабирование).</p>
+        </div>
+
+        <!-- Правая колонка: поля -->
+        <div class="form-fields-column">
+          <div id="field-id-group" class="form-group hidden">
+            <label for="form-product-id">ID товара (только чтение)</label>
+            <input id="form-product-id" type="text" readonly>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-article">Артикул *</label>
+              <input id="form-article" type="text" placeholder="Например: A112T4" required>
+            </div>
+            <div class="form-group">
+              <label for="form-name">Наименование товара *</label>
+              <input id="form-name" type="text" placeholder="Например: Ботинки" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-category">Категория товара *</label>
+              <select id="form-category" required></select>
+            </div>
+            <div class="form-group">
+              <label for="form-manufacturer">Производитель *</label>
+              <select id="form-manufacturer" required></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-supplier">Поставщик *</label>
+              <select id="form-supplier" required></select>
+            </div>
+            <div class="form-group">
+              <label for="form-unit">Единица измерения *</label>
+              <select id="form-unit" required></select>
+            </div>
+          </div>
+
+          <div class="form-row three-cols">
+            <div class="form-group">
+              <label for="form-price">Цена (руб.) *</label>
+              <input id="form-price" type="number" step="0.01" min="0" placeholder="0.00" required>
+              <span class="field-hint">Неотрицательное число, до сотых.</span>
+            </div>
+            <div class="form-group">
+              <label for="form-stock">Количество на складе *</label>
+              <input id="form-stock" type="number" step="1" min="0" placeholder="0" required>
+              <span class="field-hint">Целое число >= 0.</span>
+            </div>
+            <div class="form-group">
+              <label for="form-discount">Действующая скидка (%)</label>
+              <input id="form-discount" type="number" step="0.5" min="0" max="100" value="0">
+              <span class="field-hint">От 0 до 100%.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="form-description">Описание товара</label>
+            <textarea id="form-description" rows="3" placeholder="Введите подробное описание товара..."></textarea>
+          </div>
+
+          <div class="form-buttons">
+            <button id="btn-save-product" type="submit" class="btn btn-accent">Сохранить товар</button>
+            <button id="btn-delete-product" type="button" class="btn btn-danger hidden">Удалить товар</button>
+            <button id="btn-cancel-form" type="button" class="btn btn-secondary">Отмена</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- Универсальное модальное окно уведомлений (Ошибка / Предупреждение / Информация) -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span id="modal-icon" class="modal-icon"></span>
+        <h3 id="modal-title">Сообщение</h3>
+      </div>
+      <p id="modal-message" class="modal-message"></p>
+      <div id="modal-actions" class="modal-actions">
+        <button id="modal-ok" type="button" class="btn btn-accent">Понятно</button>
+        <button id="modal-cancel" type="button" class="btn btn-secondary hidden">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+* {
+  box-sizing: border-box;
+  font-family: "Times New Roman", Times, serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #FFFFFF;
+  color: #111111;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Шапка */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #7FFF00;
+  border-bottom: 2px solid #2E8B57;
+  padding: 10px 24px;
+  gap: 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid #2E8B57;
+  padding: 2px;
+}
+
+.header-title-block h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.role-subtitle {
+  font-size: 14px;
+  color: #1f2937;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-fullname {
+  font-weight: bold;
+  font-size: 16px;
+  background: #FFFFFF;
+  padding: 6px 12px;
+  border: 1px solid #2E8B57;
+}
+
+/* Кнопки */
+.btn {
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 1px solid #111111;
+  border-radius: 3px;
+  transition: filter 0.15s ease;
+}
+
+.btn:hover {
+  filter: brightness(0.95);
+}
+
+.btn-accent {
+  background-color: #00FA9A;
+  color: #111111;
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #111111;
+}
+
+.btn-danger {
+  background-color: #DC2626;
+  color: #FFFFFF;
+  border-color: #991B1B;
+}
+
+/* Окно авторизации */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background-color: #FFFFFF;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  border: 2px solid #2E8B57;
+  background-color: #FFFFFF;
+  padding: 28px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.login-logo-box {
+  text-align: center;
+  background-color: #7FFF00;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #2E8B57;
+}
+
+.login-logo {
+  max-height: 84px;
+  width: auto;
+  object-fit: contain;
+}
+
+.login-title {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  text-align: center;
+}
+
+.login-hint {
+  margin: 0 0 18px 0;
+  font-size: 14px;
+  color: #374151;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 8px 10px;
+  font-size: 15px;
+  border: 1px solid #374151;
+  background-color: #FFFFFF;
+  color: #111111;
+}
+
+.form-group input[readonly] {
+  background-color: #F3F4F6;
+  color: #4B5563;
+}
+
+.field-hint {
+  font-size: 12.5px;
+  color: #4B5563;
+  margin-top: 3px;
+}
+
+.login-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.login-actions .btn {
+  flex: 1;
+}
+
+/* Основной контейнер каталога */
+.main-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 24px 36px 24px;
+}
+
+/* Панель фильтров */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  background-color: #7FFF00;
+  border: 1px solid #2E8B57;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+}
+
+.control-item.search-box {
+  flex: 1 1 280px;
+}
+
+.control-item label {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.control-item input,
+.control-item select {
+  padding: 7px 10px;
+  font-size: 15px;
+  border: 1px solid #111111;
+  background-color: #FFFFFF;
+}
+
+.admin-toolbar {
+  min-width: auto;
+}
+
+.catalog-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.admin-hint {
+  font-style: italic;
+  color: #1f2937;
+}
+
+/* Карточка товара по макету стр. 36 */
+.products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: 210px 1fr 140px;
+  gap: 12px;
+  border: 2px solid #111111;
+  padding: 10px;
+  background-color: #FFFFFF;
+  align-items: stretch;
+}
+
+.product-card.clickable {
+  cursor: pointer;
+}
+
+.product-card.clickable:hover {
+  outline: 2px solid #00FA9A;
+}
+
+/* Подсветка: скидка > 15% (#2E8B57) */
+.product-card.high-discount {
+  background-color: #2E8B57;
+  color: #FFFFFF;
+}
+
+.product-card.high-discount .price-final {
+  color: #111111;
+  background-color: #FFFFFF;
+  padding: 0 4px;
+}
+
+.product-card.high-discount .price-old {
+  background-color: #FFFFFF;
+  padding: 0 4px;
+}
+
+/* Подсветка: товара нет на складе (голубой) */
+.product-card.out-of-stock {
+  background-color: #87CEFA;
+  color: #111111;
+}
+
+.card-photo-cell {
+  border: 1px solid #111111;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  min-height: 145px;
+}
+
+.card-photo-cell img {
+  max-width: 190px;
+  max-height: 130px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.card-info-cell {
+  border: 1px solid #111111;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.card-heading {
+  font-weight: bold;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.card-field {
+  font-size: 15px;
+}
+
+.price-old {
+  color: #DC2626;
+  text-decoration: line-through;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+.price-final {
+  color: #000000;
+  font-weight: bold;
+}
+
+.card-discount-cell {
+  border: 1px solid #111111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+}
+
+.discount-label {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.discount-value {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.card-admin-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.empty-state {
+  border: 1px dashed #374151;
+  padding: 28px;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* Форма добавления / редактирования */
+.subpage-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #2E8B57;
+  padding-bottom: 10px;
+}
+
+.subpage-nav h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.product-form {
+  border: 2px solid #2E8B57;
+  padding: 20px;
+  background-color: #FFFFFF;
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+}
+
+.form-photo-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.photo-preview-box {
+  width: 260px;
+  height: 180px;
+  border: 1px solid #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  padding: 6px;
+}
+
+.photo-preview-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.file-label {
+  display: inline-block;
+  text-align: center;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-row.three-cols {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Модальные окна (Ошибка / Предупреждение / Информация) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 460px;
+  background-color: #FFFFFF;
+  border: 2px solid #111111;
+  padding: 20px 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 18px;
+  color: #FFFFFF;
+}
+
+.modal-icon.error {
+  background-color: #DC2626;
+}
+
+.modal-icon.warning {
+  background-color: #D97706;
+}
+
+.modal-icon.info {
+  background-color: #2563EB;
+}
+
+.modal-message {
+  margin: 0 0 18px 0;
+  font-size: 15.5px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
